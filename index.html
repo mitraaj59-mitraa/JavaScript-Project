@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>Currency Exchange Rate Converter</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">↗</span><span>Rate<span class="brand-accent">Wise</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> Currency exchange dashboard</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMART CURRENCY CONVERTER</p>
+        <h1>Know the value.<br /><span>Make the move.</span></h1>
+        <p class="hero-copy">Convert currencies, follow exchange-rate trends and keep your favourite pairs close.</p>
+      </div>
+      <div class="hero-orb" aria-hidden="true"><span>₹</span><b>$</b><i>€</i></div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="panel converter-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">CONVERTER</p><h2>Exchange currencies</h2></div>
+          <span id="connectionStatus" class="status-pill">Connecting…</span>
+        </div>
+
+        <div class="amount-label"><label for="amount">Amount</label><span>Enter an amount to convert</span></div>
+        <input id="amount" class="amount-input" type="number" min="0" step="any" value="100" />
+
+        <div class="currency-row">
+          <div class="currency-field">
+            <label for="fromCurrency">From</label>
+            <select id="fromCurrency"></select>
+          </div>
+          <button id="swapButton" class="swap-button" type="button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+          <div class="currency-field">
+            <label for="toCurrency">To</label>
+            <select id="toCurrency"></select>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div><span class="result-label">CONVERTED AMOUNT</span><div id="convertedAmount" class="converted-amount">—</div></div>
+          <div class="rate-detail"><span>Exchange rate</span><strong id="rateText">Loading…</strong><small id="rateTimestamp">Checking latest rate</small></div>
+        </div>
+
+        <div class="quick-amounts">
+          <span>Quick amount</span>
+          <button type="button" data-amount="100">100</button>
+          <button type="button" data-amount="500">500</button>
+          <button type="button" data-amount="1000">1,000</button>
+          <button type="button" data-amount="10000">10,000</button>
+        </div>
+
+        <div class="manual-rate">
+          <div><strong>Manual rate</strong><p>Use a custom rate when offline or for testing.</p></div>
+          <div class="manual-controls"><input id="manualRate" type="number" min="0" step="any" placeholder="Enter rate" aria-label="Custom exchange rate" /><button id="applyManual" type="button">Apply</button><button id="clearManual" class="button-quiet" type="button">Clear</button></div>
+        </div>
+        <p id="message" class="message" role="status"></p>
+      </div>
+
+      <aside class="panel snapshot-panel">
+        <p class="eyebrow">PAIR SNAPSHOT</p>
+        <h2 id="pairTitle">USD / INR</h2>
+        <div class="snapshot-rate" id="snapshotRate">—</div>
+        <p id="snapshotDescription" class="muted">Current selected currency pair</p>
+        <div class="snapshot-divider"></div>
+        <div class="snapshot-stat"><span>Rate source</span><strong id="rateSource">Frankfurter API</strong></div>
+        <div class="snapshot-stat"><span>Rate date</span><strong id="rateDate">—</strong></div>
+        <div class="snapshot-stat"><span>Rate status</span><strong id="rateAge">Checking…</strong></div>
+        <button id="addWatchlist" class="outline-button" type="button">☆ Add pair to watchlist</button>
+        <p class="disclaimer">Rates are indicative reference rates, not guaranteed bank or card transaction rates.</p>
+      </aside>
+    </section>
+
+    <section class="panel trend-panel">
+      <div class="section-heading trend-heading">
+        <div><p class="eyebrow">MARKET HISTORY</p><h2>Exchange-rate trend</h2><p class="muted">Historical rate movement for the selected pair.</p></div>
+        <div class="range-tabs" role="group" aria-label="Chart date range">
+          <button class="range-button active" data-days="30" type="button">30D</button>
+          <button class="range-button" data-days="90" type="button">90D</button>
+          <button class="range-button" data-days="365" type="button">1Y</button>
+        </div>
+      </div>
+      <div class="chart-summary"><span id="chartPeriod">Last 30 days</span><span id="chartStats">Loading trend…</span></div>
+      <div class="chart-wrap"><canvas id="rateChart" aria-label="Historical exchange rate chart"></canvas></div>
+      <p id="chartMessage" class="muted chart-message"></p>
+    </section>
+
+    <section class="lower-grid">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">SAVED PAIRS</p><h2>Watchlist</h2></div><span class="tiny-count" id="watchCount">0 pairs</span></div>
+        <div id="watchlist" class="watchlist"><p class="empty-state">No saved pairs yet. Add the current pair above.</p></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Conversion history</h2></div><button id="clearHistory" class="text-button" type="button">Clear</button></div>
+        <div id="historyList" class="history-list"><p class="empty-state">Your conversions will appear here.</p></div>
+      </section>
+    </section>
+
+    <footer>
+      <span>RateWise · Currency Exchange Rate Converter</span>
+      <span>Data provided by Frankfurter · <a href="https://www.frankfurter.app/" target="_blank" rel="noreferrer">API information</a></span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
